@@ -6,5 +6,5 @@ class Timetable:
     def add_session(self, session):
         self.sessions.append(session)
     def show_all(self):
-        for session in self.sessions:
+        for session in sorted(self.sessions, key=ClassSession.sort_key):
             print(session.describe())

@@ -6,6 +6,6 @@ if __name__ == "__main__":
     print(session1.describe())
 
     timetable = Timetable()
-    timetable.add_session(ClassSession("DSA", "Monday", "08:00", "123456789", "abc123"))
     timetable.add_session(ClassSession("COA", "Tuesday", "10:00", "987654321", "xyz789"))
+    timetable.add_session(ClassSession("DSA", "Monday", "08:00", "123456789", "abc123"))
     timetable.show_all()
