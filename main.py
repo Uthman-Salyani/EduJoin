@@ -9,3 +9,6 @@ if __name__ == "__main__":
     timetable.add_session(ClassSession("COA", "Tuesday", "10:00", "987654321", "xyz789"))
     timetable.add_session(ClassSession("DSA", "Monday", "08:00", "123456789", "abc123"))
     timetable.show_all()
+    timetable.save()
+
+    print(ClassSession.__doc__)
