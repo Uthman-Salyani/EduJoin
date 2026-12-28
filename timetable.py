@@ -24,8 +24,11 @@ class Timetable:
             json.dump(class_list, file, indent=4)
 
     def load(self):
-        with open("classes.json", "r") as file:
-            data = json.load(file)
-        for item in data:
-            session = ClassSession(item["unit"], item["day"], item["start_time"], item["meeting_id"], item["passcode"])
-            self.add_session(session)
+        try:
+            with open("classes.json", "r") as file:
+                data = json.load(file)
+            for item in data:
+                session = ClassSession(item["unit"], item["day"], item["start_time"], item["meeting_id"], item["passcode"])
+                self.add_session(session)
+        except FileNotFoundError as e:
+                    print("Nothing to load")
