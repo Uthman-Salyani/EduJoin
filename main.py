@@ -20,10 +20,13 @@ if __name__ == "__main__":
             meeting_id = input("Enter the unit meeting ID: ")
             passcode = input("Enter the passcode of the unit: ")
 
-            classSession = ClassSession(unit, day, start_time, meeting_id, passcode)
-            timetable.add_session(classSession)
-            timetable.save()
-            print("Class Saved.")
+            try:
+                classSession = ClassSession(unit, day, start_time, meeting_id, passcode)
+                timetable.add_session(classSession)
+                timetable.save()
+                print("Class Saved.")
+            except ValueError as e:
+                print(f"Error as {e}")
         elif userInput == "3":
             break
         else:

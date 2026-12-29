@@ -1,9 +1,14 @@
+import webbrowser
+
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 class ClassSession:
     """Blueprint of a Class"""
     def __init__(self, unit, day, start_time, meeting_id, passcode):
         self.unit = unit
-        self.day = day
+        if day in DAYS:
+            self.day = day
+        else:
+            raise ValueError("Invalid Day Format - Ensure only the first letter of the day is capitalised or the spelling is correct.")
         self.start_time = start_time
         self.meeting_id = meeting_id
         self.passcode = passcode
@@ -25,3 +30,8 @@ class ClassSession:
                 "meeting_id": self.meeting_id,
                 "passcode": self.passcode,
                 }
+
+    def join(self):
+        print(f"Meeting ID: {self.meeting_id}")
+        print(f"Passcode: {self.passcode}")
+        webbrowser.open("https://teams.microsoft.com")
