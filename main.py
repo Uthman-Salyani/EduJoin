@@ -7,10 +7,11 @@ if __name__ == "__main__":
     timetable.show_all()
     
     while(True):
-        print("Select Option (1 or 2 or 3) from Menu Below:")
+        print("Select Option (1 or 2 or 3 or 4) from Menu Below:")
         print(" 1. Show Classes")
         print(" 2. Add Class")
-        print(" 3. Quit")
+        print(" 3. Join a Class")
+        print(" 4. Quit")
         userInput = input("Enter your choice: ")
         if userInput == "1":
             timetable.show_all()
@@ -29,7 +30,14 @@ if __name__ == "__main__":
             except ValueError as e:
                 print(f"Error as {e}")
         elif userInput == "3":
+            timetable.show_all()
+            try:
+                class_join = int(input("What class do you want to join? "))
+                timetable.join_class(class_join)
+            except ValueError as e:
+                print(f"Error: {e}")
+        elif userInput == "4":
             break
         else:
-            print("Invalid Input, Enter Either 1 or 2 or 3")   
+            print("Invalid Input, Enter Either 1 or 2 or 3 or 4")   
 
