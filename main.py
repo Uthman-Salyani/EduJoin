@@ -4,6 +4,7 @@ from timetable import Timetable
 if __name__ == "__main__":
     timetable = Timetable()
     timetable.load()
+    timetable.show_all()
     
     while(True):
         print("Select Option (1 or 2 or 3) from Menu Below:")

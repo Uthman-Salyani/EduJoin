@@ -7,13 +7,14 @@ class Timetable:
         self.sessions = []
 
     def add_session(self, session):
-        """Appending sessions to the empty list"""
+        """Appending sorted sessions to the empty list"""
         self.sessions.append(session)
+        self.sessions.sort(key=ClassSession.sort_key)
 
     def show_all(self):
-        """Shows all sessions in sorted order; by days of the week and start time"""
-        for session in sorted(self.sessions, key=ClassSession.sort_key):
-            print(session.describe())
+        """Shows all sessions"""
+        for number, session in enumerate(self.sessions):
+            print(f"{number + 1}. {session.describe()}")
 
     def save(self):
         """For each session, creating a dict via to_dict() then keeping that data in a list then passing that data to <<classes.json>>"""
