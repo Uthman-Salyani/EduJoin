@@ -25,6 +25,7 @@ class Timetable:
             json.dump(class_list, file, indent=4)
 
     def load(self):
+        """Retrieving classes from classes.json with safety"""
         try:
             with open("classes.json", "r") as file:
                 data = json.load(file)
@@ -33,3 +34,10 @@ class Timetable:
                 self.add_session(session)
         except FileNotFoundError as e:
                     print("Nothing to load")
+
+    def join_class(self, number):
+        """Enables user to join a select class"""
+        if number <= 0 or number > len(self.sessions):
+            raise ValueError("Please Select an Appropriate Class")
+        join_session = self.sessions[number - 1]
+        join_session.join()
