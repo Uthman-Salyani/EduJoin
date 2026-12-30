@@ -1,3 +1,5 @@
 __pycache__/
 classes.json
 temp
+.venv/
+db.sqlite3
