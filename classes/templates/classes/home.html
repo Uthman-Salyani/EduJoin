@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduJoin</title>
+</head>
+<body>
+    <h1>Classes:</h1>
+    <ul>
+        {% for session in sessions %}
+            <li>{{ session.unit }}</li>
+            {{ session.get_day_display }}
+            {{ session.start_time }}
+            {{ session.meeting_id }}
+        {% endfor %}
+    </ul>
+</body>
+</html>
