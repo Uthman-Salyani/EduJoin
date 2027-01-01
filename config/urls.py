@@ -20,6 +20,6 @@ from classes import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.home),
-    path('add/', views.add_class_session),
+    path('', views.home, name="home"),
+    path('add/', views.add_class_session, name="add_class_session"),
 ]

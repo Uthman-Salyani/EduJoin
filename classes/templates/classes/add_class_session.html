@@ -9,7 +9,8 @@
     <form method="post">
         {% csrf_token %}
         {{ class_session_form.as_p }}
-        <button type="submit">Save</button>
+        <button type="submit">Save</button><br>
+        <a href="{% url 'home'%}">Home</a>
     </form>
 </body>
 </html>
