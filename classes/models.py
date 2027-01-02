@@ -16,6 +16,7 @@ class ClassSession(models.Model):
     start_time = models.TimeField()
     meeting_id = models.CharField(max_length=100)
     passcode = models.CharField(max_length=100)
+    join_link = models.URLField(blank=True)
 
     def __str__(self):
         return f"Unit: {self.unit}. Day: {self.get_day_display()}. Start Time: {self.start_time}. Meeting ID:{self.meeting_id}"
